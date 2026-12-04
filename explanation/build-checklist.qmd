@@ -1,7 +1,7 @@
 ---
 title: "Component Build Checklist"
-subtitle: "Version 0.4 (draft)"
-date: 2026-11-13
+subtitle: "Version 0.5 (draft)"
+date: 2026-12-04
 ---
 
 ## Purpose
@@ -178,7 +178,7 @@ Each dataset has two pins, `{pin_stem}_raw` and `{pin_stem}_cleaned`. Cleaned da
   *Blocked by: 3.*
 
 - **25. `[~]` Repository and continuous integration infrastructure**
-  Dependency pinning, pipeline orchestration, continuous integration, and coordination across repositories. The `data-dict` tool is a standalone binary, so `renv.lock` does not record it; its version is pinned in `AGENTS.md`, and continuous integration must download that exact release. `renv.lock` also does not yet record `{arrow}` and `{here}`. A GitHub Actions workflow for the schema build is planned.
+  Dependency pinning, pipeline orchestration, continuous integration, and coordination across repositories. The `data-dict` tool is a standalone binary, so `renv.lock` does not record it; its version is pinned in `AGENTS.md`, and continuous integration must download that exact release. A GitHub Actions workflow for the schema build is planned. A read-only dataset status dashboard (`dashboard/`) reports each dataset's retrieval stage, dictionary status, and pin dates from the schema and the pins boards; it will show pins once item 8's boards exist and datasets have a `pin_stem`.
 
 ---
 
@@ -199,6 +199,10 @@ Quality assurance is not a module. It is a property of every boundary: data-cont
 ---
 
 ## Revision notes
+
+### Version 0.5 (2026-12-04)
+
+- Item 25: removed the note that `renv.lock` does not record `{arrow}` and `{here}`; both are now recorded. Added the dataset status dashboard. Counts re-checked against `schema/parquet/` and unchanged.
 
 ### Version 0.4 (2026-11-13)
 

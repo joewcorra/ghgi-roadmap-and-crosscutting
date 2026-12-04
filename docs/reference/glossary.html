@@ -4058,6 +4058,9 @@ vertical-align: -.125em;
 <h2 class="anchored" data-anchor-id="project-practices">Project practices</h2>
 <p><strong>Spec-driven development (SDD).</strong> A way of building software in which a written specification, not the programmer’s judgment, defines what the code must do. Here, domain experts write the specifications as methodology narratives.</p>
 <p><strong>Canonical units.</strong> The single agreed unit for each kind of quantity. Every input is converted to its canonical unit at ingestion, and the <code>canonical_units</code> tibble in <code>{syrinx}</code> records them.</p>
+<p><strong>Home.</strong> The repository that holds a dataset’s single copy: the one sector that uses it, or the shared-data repository when two or more sectors do. It is not stored; <code>dataset_home()</code> derives it from the crosswalk. A dataset not yet linked to any category has no home.</p>
+<p><strong>Raw pin and cleaned pin.</strong> The two <code>{pins}</code> entries kept for each dataset. The raw pin, <code>{pin_stem}_raw</code>, is the data exactly as retrieved. The cleaned pin, <code>{pin_stem}_cleaned</code>, is the cleaned output, written only after it passes validation against its data dictionary. <code>pin_stem</code> is a column in the dataset registry.</p>
+<p><strong>Retrieval stage.</strong> How far a dataset has progressed, as shown on the dataset status dashboard: identified (listed in the registry), access confirmed (<code>access_verified</code> is true), raw pinned, or cleaned pinned. It is derived from the schema and the pins boards, not stored.</p>
 <p><strong>Drift.</strong> A disagreement between what the methodology narrative says and what the code does. The project treats drift as useful information to be reported, not as noise to be smoothed over.</p>
 </section>
 <section id="packages" class="level2">

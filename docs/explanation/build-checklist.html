@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-13">
+<meta name="dcterms.date" content="2026-12-04">
 
 <title>Component Build Checklist</title>
 <style>
@@ -4022,6 +4022,7 @@ vertical-align: -.125em;
   <li><a href="#ordering-traps" id="toc-ordering-traps" class="nav-link" data-scroll-target="#ordering-traps">Ordering traps</a></li>
   <li><a href="#revision-notes" id="toc-revision-notes" class="nav-link" data-scroll-target="#revision-notes">Revision notes</a>
   <ul class="collapse">
+  <li><a href="#version-0.5-2026-12-04" id="toc-version-0.5-2026-12-04" class="nav-link" data-scroll-target="#version-0.5-2026-12-04">Version 0.5 (2026-12-04)</a></li>
   <li><a href="#version-0.4-2026-11-13" id="toc-version-0.4-2026-11-13" class="nav-link" data-scroll-target="#version-0.4-2026-11-13">Version 0.4 (2026-11-13)</a></li>
   <li><a href="#version-0.3-2026-11-13" id="toc-version-0.3-2026-11-13" class="nav-link" data-scroll-target="#version-0.3-2026-11-13">Version 0.3 (2026-11-13)</a></li>
   <li><a href="#version-0.2-2026-10-23" id="toc-version-0.2-2026-10-23" class="nav-link" data-scroll-target="#version-0.2-2026-10-23">Version 0.2 (2026-10-23)</a></li>
@@ -4039,7 +4040,7 @@ vertical-align: -.125em;
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Component Build Checklist</h1>
-<p class="subtitle lead">Version 0.4 (draft)</p>
+<p class="subtitle lead">Version 0.5 (draft)</p>
 </div>
 
 
@@ -4050,7 +4051,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 13, 2026</p>
+      <p class="date">December 4, 2026</p>
     </div>
   </div>
   
@@ -4217,7 +4218,7 @@ vertical-align: -.125em;
 <li><p><strong>22. <code>[~]</code> Drift detection as a build target</strong> Automated comparison of narrative and code that <strong>fails the build</strong> rather than silently reconciling. A difference is a meaningful signal, not a contradiction to suppress. The drift log table (<code>validation_log</code>) is defined in the hub schema but empty. A failed dictionary validation already stops the hub schema build, since the tool exits with an error status. <em>Blocked by: 3, 12.</em></p></li>
 <li><p><strong>23. <code>[ ]</code> Release definition</strong> A precise answer to “what object <em>is</em> the annual submission”: hashed, immutable, pinned, and reproducible from a dependency lockfile plus the raw vintage. The release should record the dictionary files and the <code>data-dict</code> tool version, so it can be re-validated exactly as it was. <em>Blocked by: 8, 14.</em></p></li>
 <li><p><strong>24. <code>[x]</code> Custom AI tool chain</strong> Narrative to structured framework to code to plain-language documentation, plus the data-dictionary builder. Must track versions of the Narrative Standard and of <code>AGENTS.md</code>. <em>Blocked by: 3.</em></p></li>
-<li><p><strong>25. <code>[~]</code> Repository and continuous integration infrastructure</strong> Dependency pinning, pipeline orchestration, continuous integration, and coordination across repositories. The <code>data-dict</code> tool is a standalone binary, so <code>renv.lock</code> does not record it; its version is pinned in <code>AGENTS.md</code>, and continuous integration must download that exact release. <code>renv.lock</code> also does not yet record <code>{arrow}</code> and <code>{here}</code>. A GitHub Actions workflow for the schema build is planned.</p></li>
+<li><p><strong>25. <code>[~]</code> Repository and continuous integration infrastructure</strong> Dependency pinning, pipeline orchestration, continuous integration, and coordination across repositories. The <code>data-dict</code> tool is a standalone binary, so <code>renv.lock</code> does not record it; its version is pinned in <code>AGENTS.md</code>, and continuous integration must download that exact release. A GitHub Actions workflow for the schema build is planned. A read-only dataset status dashboard (<code>dashboard/</code>) reports each dataset’s retrieval stage, dictionary status, and pin dates from the schema and the pins boards; it will show pins once item 8’s boards exist and datasets have a <code>pin_stem</code>.</p></li>
 </ul>
 <hr>
 </section>
@@ -4231,6 +4232,12 @@ vertical-align: -.125em;
 </section>
 <section id="revision-notes" class="level2">
 <h2 class="anchored" data-anchor-id="revision-notes">Revision notes</h2>
+<section id="version-0.5-2026-12-04" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.5-2026-12-04">Version 0.5 (2026-12-04)</h3>
+<ul>
+<li>Item 25: removed the note that <code>renv.lock</code> does not record <code>{arrow}</code> and <code>{here}</code>; both are now recorded. Added the dataset status dashboard. Counts re-checked against <code>schema/parquet/</code> and unchanged.</li>
+</ul>
+</section>
 <section id="version-0.4-2026-11-13" class="level3">
 <h3 class="anchored" data-anchor-id="version-0.4-2026-11-13">Version 0.4 (2026-11-13)</h3>
 <ul>

@@ -36,6 +36,12 @@ This glossary defines the terms and abbreviations used across the GHGI (Greenhou
 
 **Canonical units.** The single agreed unit for each kind of quantity. Every input is converted to its canonical unit at ingestion, and the `canonical_units` tibble in `{syrinx}` records them.
 
+**Home.** The repository that holds a dataset's single copy: the one sector that uses it, or the shared-data repository when two or more sectors do. It is not stored; `dataset_home()` derives it from the crosswalk. A dataset not yet linked to any category has no home.
+
+**Raw pin and cleaned pin.** The two `{pins}` entries kept for each dataset. The raw pin, `{pin_stem}_raw`, is the data exactly as retrieved. The cleaned pin, `{pin_stem}_cleaned`, is the cleaned output, written only after it passes validation against its data dictionary. `pin_stem` is a column in the dataset registry.
+
+**Retrieval stage.** How far a dataset has progressed, as shown on the dataset status dashboard: identified (listed in the registry), access confirmed (`access_verified` is true), raw pinned, or cleaned pinned. It is derived from the schema and the pins boards, not stored.
+
 **Drift.** A disagreement between what the methodology narrative says and what the code does. The project treats drift as useful information to be reported, not as noise to be smoothed over.
 
 ## Packages

@@ -4002,7 +4002,14 @@ vertical-align: -.125em;
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-dataset-status-dashboard" id="toc-the-dataset-status-dashboard" class="nav-link active" data-scroll-target="#the-dataset-status-dashboard">The dataset status dashboard</a></li>
+  <li><a href="#adding-or-removing-a-document" id="toc-adding-or-removing-a-document" class="nav-link" data-scroll-target="#adding-or-removing-a-document">Adding or removing a document</a></li>
+  </ul>
+</nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4038,10 +4045,19 @@ vertical-align: -.125em;
 <p>The <a href="../reference/schema-explorer.html">Schema explorer</a> page is generated from <code>schema/parquet/</code> at render time, so rebuild the schema first if you have edited it (see <a href="../how-to/maintain-the-schema.html">Maintain the schema</a>).</p></li>
 <li><p>HTML output goes to <code>docs/</code>. Commit the regenerated files with your source changes.</p></li>
 </ol>
+<section id="the-dataset-status-dashboard" class="level2">
+<h2 class="anchored" data-anchor-id="the-dataset-status-dashboard">The dataset status dashboard</h2>
+<p>The dataset status dashboard in <code>dashboard/</code> is a separate Quarto project, so <code>quarto render</code> from the project root does not build it. Render it on its own:</p>
+<pre><code>quarto render dashboard</code></pre>
+<p>It reads <code>schema/parquet/</code> and the pins boards, so rebuild the schema first if you have edited it. Output goes to <code>dashboard/_output/</code>, which is git-ignored: the dashboard is rebuilt whenever it is needed rather than committed, and it is not published.</p>
+</section>
+<section id="adding-or-removing-a-document" class="level2">
+<h2 class="anchored" data-anchor-id="adding-or-removing-a-document">Adding or removing a document</h2>
 <p>The documents that are rendered are listed in <code>_quarto.yml</code>. When you add a document, place it in the Diátaxis folder that matches its purpose (<code>how-to/</code>, <code>reference/</code>, or <code>explanation/</code>), then add it to the map in <code>index.qmd</code> and to the layout in <code>README.md</code>.</p>
 <p>When you rename or delete a document, also delete its old HTML file from <code>docs/</code>. Quarto does not remove outputs for documents that no longer exist.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

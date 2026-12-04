@@ -35,7 +35,7 @@ One row per dataset.
 | `endpoint` | Where the data is retrieved. Required unless `access_method` is `manual` or `static` |
 | `format` | List. Format or formats the data is published in |
 | `auth` | `none`, `api_key_optional`, `api_key`, `account`, `membership`, `license`, or `restricted` |
-| `update_frequency` | How often the provider publishes |
+| `update_frequency` | How often the provider publishes: `monthly`, `annual`, `biennial`, `2-3 yearly`, `5-yearly`, `periodic`, `static`, `historical`, or `discontinued`. The dataset status dashboard uses it to flag overdue datasets |
 | `source_status` | `available`, `uncertain`, `restricted`, or `historical` |
 | `access_verified` | `TRUE` once the endpoint has been confirmed to work |
 | `notes` | Free text |

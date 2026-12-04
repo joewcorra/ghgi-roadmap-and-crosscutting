@@ -33,8 +33,9 @@ schema <- read_ghgi_schema()
 invisible(check_schema_links(schema))
 
 # No pins board exists yet; the choice was deferred on 2026-11-20. An empty
-# temporary board stands in for every home, so every dataset shows as not yet
-# pinned. Replace these entries with the real boards once they exist.
+# temporary board stands in for every home, so no dataset shows as pinned.
+# (Datasets with no pin_stem show as "no pin stem", since there is no pin name
+# to look for.) Replace these entries with the real boards once they exist.
 empty_board <- board_temp()
 boards <- c("agriculture", "energy", "ippu", "lulucf", "waste", "shared") %>%
   set_names() %>%
@@ -90,7 +91,8 @@ To filter by source category, type part of a category name in the filter
 box under the table's **Categories** column.
 
 Built `r format(as_of, "%B %d, %Y")` from the schema in `schema/parquet/`
-and the pins boards. Read only.
+and the pins boards. No pins board exists yet, so no dataset shows as
+pinned or overdue. Read only.
 
 ## Column
 
@@ -164,7 +166,7 @@ reactable(
     dataset_name             = text_col("Name", 240),
     provider                 = text_col("Provider"),
     access_method            = text_col("Access method"),
-    home                     = colDef(name = "Home", na = "none"),
+    home                     = colDef(name = "Home", na = "not linked"),
     n_categories             = colDef(name = "No. of categories", minWidth = 100),
     categories               = colDef(name = "Categories", minWidth = 260, na = ""),
     retrieval_stage          = colDef(name = "Retrieval stage", minWidth = 160,
@@ -175,7 +177,7 @@ reactable(
     dict_status              = text_col("Dictionary"),
     calc_use                 = text_col("Used by calculation"),
     drift_status             = text_col("Drift"),
-    update_frequency         = text_col("Provider releases"),
+    update_frequency         = text_col("Update frequency"),
     overdue_status           = text_col("Overdue")
   )
 )
@@ -308,7 +310,7 @@ reactable(
     dataset_id      = colDef(name = "Dataset", minWidth = 160),
     dataset_name    = colDef(name = "Name", minWidth = 260),
     provider        = colDef(name = "Provider", minWidth = 120),
-    home            = colDef(name = "Home", na = "none"),
+    home            = colDef(name = "Home", na = "not linked"),
     retrieval_stage = colDef(name = "Retrieval stage", minWidth = 160,
                              cell = stage_cell),
     n_categories    = colDef(name = "Categories", minWidth = 100),
@@ -324,18 +326,22 @@ reactable(
 
 ::: {.card title="Changing dataset details"}
 
-Everything on this dashboard is generated from the CSV files in `schema/`.
-Those files are the only thing you edit by hand; the Parquet files and this
-dashboard are rebuilt from them. Full instructions are in
+This dashboard is generated from two sources: the schema, and the pins
+boards. The pin dates come from the boards and change only when data is
+pinned. Everything else comes from the CSV files in `schema/`. Those files
+are the only thing you edit by hand; the Parquet files and this dashboard
+are rebuilt from them. Full instructions are in
 `how-to/maintain-the-schema.qmd`.
 
 **Where each kind of change goes**
 
 | To change | Edit |
 |---|---|
-| A dataset's provider, access method, endpoint, or other details | `schema/ghgi_datasets.csv` (one row per dataset) |
-| Which categories use which datasets, and each link's role and required flag | `schema/ghgi_category_datasets.csv` (one row per category and dataset pair) |
+| A dataset's provider, access method, endpoint, update frequency, pin stem, or other details | `schema/ghgi_datasets.csv` (one row per dataset) |
+| Which categories use which datasets, and each link's role and required flag | `schema/ghgi_category_datasets.csv` (one row per category, dataset, and role) |
+| Category names and the category tree | `schema/ghgi_categories.csv` |
 | Dictionary status | `schema/ghgi_dictionaries.csv` |
+| Calculation use and drift | `schema/validation_log.csv` |
 
 **After each round of edits**
 
@@ -345,17 +351,24 @@ dashboard are rebuilt from them. Full instructions are in
    `schema/data-dict.yaml`. If anything breaks a rule, it stops and names the
    rule and the rows, for example a crosswalk row pointing to a dataset that
    does not exist, or a value that is not on the allowed list.
-2. Re-render this dashboard: `quarto render dashboard`.
-3. Commit the CSV files and the rebuilt Parquet files together, with a message
-   saying what changed and why. The Git history is the record of changes.
+2. Re-render the documentation site (`quarto render`) and this dashboard
+   (`quarto render dashboard`).
+3. Commit the CSV files, the rebuilt Parquet files,
+   `schema/schema-dictionary.html`, and the re-rendered `docs/` together,
+   with a message saying what changed and why. The Git history is the record
+   of changes.
 
 :::
 
 ::: {.card title="Things to watch for"}
 
-- **New allowed values.** If a new access method or provider is not on an
-  allowed list, the build rejects it. Add the value to `schema/data-dict.yaml`
-  first, then use it in the CSV.
+- **New allowed values.** If a value is not on a column's allowed list (for
+  example a new access method), the build rejects it. Add the value to
+  `schema/data-dict.yaml` first, then use it in the CSV.
+- **New update frequencies.** This dashboard turns each `update_frequency`
+  value into a refresh interval with `refresh_month_table()` in
+  `dashboard/R/dashboard_data.R`, and stops if a value is missing there. Add
+  any new value to that table as well.
 - **Renaming a dataset ID.** Every crosswalk row that uses the old ID must
   change too; the build catches any you miss. Avoid renames unless you need
   one, because they break the link to earlier history.

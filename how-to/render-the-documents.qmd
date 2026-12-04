@@ -15,6 +15,18 @@ title: "Render the Documents"
 
 3. HTML output goes to `docs/`. Commit the regenerated files with your source changes.
 
+## The dataset status dashboard
+
+The dataset status dashboard in `dashboard/` is a separate Quarto project, so `quarto render` from the project root does not build it. Render it on its own:
+
+```
+quarto render dashboard
+```
+
+It reads `schema/parquet/` and the pins boards, so rebuild the schema first if you have edited it. Output goes to `dashboard/_output/`, which is git-ignored: the dashboard is rebuilt whenever it is needed rather than committed, and it is not published.
+
+## Adding or removing a document
+
 The documents that are rendered are listed in `_quarto.yml`. When you add a document, place it in the Diátaxis folder that matches its purpose (`how-to/`, `reference/`, or `explanation/`), then add it to the map in `index.qmd` and to the layout in `README.md`.
 
 When you rename or delete a document, also delete its old HTML file from `docs/`. Quarto does not remove outputs for documents that no longer exist.

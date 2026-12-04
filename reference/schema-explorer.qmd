@@ -37,7 +37,7 @@ crosswalk <- schema %>%
 n_linked <- crosswalk %>% distinct(dataset_id) %>% nrow()
 ```
 
-This page shows the contents of the schema: the category tree, the datasets each category uses, and where each dataset lives. It is generated from `schema/parquet/` every time the site is rendered, so it always matches the last schema build. For the structure of the tables themselves (their columns, types, and rules), see the [schema data dictionary page](../schema/schema-dictionary.html) and the [Schema](schema.qmd) reference.
+This page shows the contents of the schema: the category tree, the datasets each category uses, and where each dataset lives. It is generated from `schema/parquet/` every time the site is rendered, so it always matches the last schema build. For the structure of the tables themselves (their columns, types, and rules), see the [schema data dictionary page](../schema/schema-dictionary.html) and the [Schema](schema.qmd) reference. For how far each dataset has progressed through retrieval, see the dataset status dashboard, which is rendered separately from this site (see [Render the documents](../how-to/render-the-documents.qmd)).
 
 The schema currently holds `r nrow(categories)` nodes in the category tree, `r nrow(datasets)` datasets, and `r nrow(crosswalk)` links between them. `r n_linked` datasets are linked to at least one category; the other `r nrow(datasets) - n_linked` are not linked yet.
 

@@ -23,6 +23,7 @@ reference/
   schema.qmd                          Column-by-column description of the five schema tables
   schema-explorer.qmd                 Browsable category tree and dataset registry, generated from the Parquet files
   cross-sector-boundaries.qmd         Cross-sector boundary rules: which sector reports each emission
+  narrative-standard.qmd              Required format for a category's methodology narrative (draft)
   glossary.qmd                        Project terms and abbreviations
   methodology/
     sample-smn-wastewater.qmd         Example methodology narrative (wastewater treatment)
@@ -49,9 +50,23 @@ R/
   build_schema_parquet.R              Build the Parquet files and validate them with data-dict
   ghgi_schema.R                       Load and query the schema
 
-_quarto.yml        Quarto configuration
-docs/              Rendered HTML output (generated; do not edit by hand)
+dashboard/                            Read-only dataset status dashboard (a separate Quarto project)
+  index.qmd                           Dashboard pages: status, coverage grid, dependencies, how to update
+  R/dashboard_data.R                  Functions that derive each dataset's status from the schema and pins
+  _output/                            Rendered dashboard (generated and git-ignored)
+
+_quarto.yml        Quarto configuration for the documentation site
+docs/              Rendered HTML output of the site (generated; do not edit by hand)
 ```
+
+## Dashboards
+
+Two pages show the schema's contents, and both are generated from `schema/parquet/` at render time, so neither stores anything of its own:
+
+- The **schema explorer** (`reference/schema-explorer.qmd`) is part of the documentation site. It shows what the schema says: the category tree, the datasets each category uses, and where each dataset lives.
+- The **dataset status dashboard** (`dashboard/`) shows how far each dataset has progressed: its retrieval stage, dictionary status, pin dates, and which categories depend on it. It also reads the pins boards. It is a separate Quarto project, rendered with `quarto render dashboard`, so that its output stays out of `docs/`. It is for collaborators and is not published.
+
+See `how-to/render-the-documents.qmd` for rendering both.
 
 ## Schema and boundary rules
 
